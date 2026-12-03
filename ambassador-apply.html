@@ -147,6 +147,8 @@
     var f = document.getElementById('f-' + field); if (f) f.classList.toggle('bad', !!msg);
   }
   function clear() { ['name','phone','instagram','followers','city','occupation','university','adult','consent'].forEach(function (f) { setErr(f, ''); }); formErr.textContent = ''; }
+  // Already answered on /ambassador, so not asked twice.
+  try { var fol = document.getElementById('followers'); fol.value = sessionStorage.getItem('ambFollowers') || ''; document.getElementById('f-followers').hidden = !!fol.value; } catch (_) {}
   var phone = document.getElementById('phone');
   phone.addEventListener('input', function () { phone.value = phone.value.replace(/\D/g, '').slice(0, 10); });
   // Students must name their university; creators and others can leave it empty.

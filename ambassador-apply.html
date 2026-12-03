@@ -60,7 +60,8 @@
           <label><input type="radio" name="occupation" value="creator"><span>A creator</span></label>
           <label><input type="radio" name="occupation" value="other"><span>Something else</span></label>
         </div><p class="ferr" id="e-occupation" role="alert"></p></fieldset>
-        <div class="field" id="f-college"><label for="college">College or workplace <span class="opt">optional</span></label><input id="college" name="college" maxlength="100"><p class="ferr" id="e-college" role="alert"></p></div>
+        <div class="field" id="f-university"><label for="university">University <span class="opt" id="uniOpt">optional if you’re not a student</span></label><input id="university" name="university" maxlength="45" autocomplete="off" list="universities" placeholder="Start typing, or write your own"><datalist id="universities"><option value="APJ Abdul Kalam Technological University"><option value="University of Kerala"><option value="Mahatma Gandhi University"><option value="University of Calicut"><option value="Kannur University"><option value="Cochin University of Science and Technology"><option value="Kerala University of Health Sciences"><option value="Central University of Kerala"><option value="Sree Sankaracharya University of Sanskrit"><option value="Kerala Agricultural University"><option value="Anna University"><option value="University of Madras"><option value="Bharathiar University"><option value="Bangalore University"><option value="Christ University"><option value="Visvesvaraya Technological University"><option value="University of Mumbai"><option value="Delhi University"></datalist><p class="ferr" id="e-university" role="alert"></p></div>
+        <div class="field" id="f-college"><label for="college">College name <span class="opt">optional</span></label><input id="college" name="college" maxlength="52"><p class="ferr" id="e-college" role="alert"></p></div>
         <div class="field" id="f-why"><label for="why">Why you? <span class="opt">optional</span></label><textarea id="why" name="why" rows="4" maxlength="500" placeholder="A club you run, a community you’re part of, an idea for your campus…"></textarea><p class="ferr" id="e-why" role="alert"></p></div>
         <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
         <div class="field checks" id="f-adult"><label class="check"><input type="checkbox" id="adult" name="adult"><span>I’m 18 or older.</span></label><p class="ferr" id="e-adult" role="alert"></p></div>
@@ -144,16 +145,26 @@
     var e = document.getElementById('e-' + field); if (e) e.textContent = msg || '';
     var f = document.getElementById('f-' + field); if (f) f.classList.toggle('bad', !!msg);
   }
-  function clear() { ['name','phone','instagram','followers','city','occupation','adult','consent'].forEach(function (f) { setErr(f, ''); }); formErr.textContent = ''; }
+  function clear() { ['name','phone','instagram','followers','city','occupation','university','adult','consent'].forEach(function (f) { setErr(f, ''); }); formErr.textContent = ''; }
   var phone = document.getElementById('phone');
   phone.addEventListener('input', function () { phone.value = phone.value.replace(/\D/g, '').slice(0, 10); });
+  // Students must name their university; creators and others can leave it empty.
+  form.addEventListener('change', function (ev) {
+    if (ev.target.name !== 'occupation') return;
+    var student = ev.target.value === 'student';
+    document.getElementById('uniOpt').hidden = student;
+    document.getElementById('university').required = student;
+    if (!student) setErr('university', '');
+  });
   form.addEventListener('submit', function (ev) {
     ev.preventDefault(); clear();
     var d = new FormData(form), occ = form.querySelector('input[name=occupation]:checked');
+    // ponytail: both share the server's one 100-character college text (45 + 3 + 52); add a column to filter by university.
+    var uni = (d.get('university') || '').trim(), col = (d.get('college') || '').trim();
     var body = {
       name: (d.get('name') || '').trim(), phone: (d.get('phone') || '').trim(), instagram: (d.get('instagram') || '').trim(),
       followers: d.get('followers') || '', city: (d.get('city') || '').trim(), occupation: occ ? occ.value : '',
-      college: (d.get('college') || '').trim(), why: (d.get('why') || '').trim(), website: d.get('website') || '',
+      college: [uni, col].filter(Boolean).join(' · '), why: (d.get('why') || '').trim(), website: d.get('website') || '',
       adult: document.getElementById('adult').checked, consent: document.getElementById('consent').checked
     };
     var first = null, need = function (ok, f, m) { if (!ok) { setErr(f, m); first = first || f; } };
@@ -163,6 +174,7 @@
     need(!!body.followers, 'followers', 'Choose roughly how many followers you have.');
     need(body.city.length >= 2, 'city', 'Add the city you live in.');
     need(!!body.occupation, 'occupation', 'Choose one.');
+    need(body.occupation !== 'student' || uni.length >= 2, 'university', 'Add the university you study in.');
     need(body.adult, 'adult', 'Ambassadors must be 18 or older.');
     need(body.consent, 'consent', 'We need this to get back to you.');
     if (first) { var el = document.getElementById(first) || document.querySelector('#f-' + first + ' input'); if (el) el.focus(); return; }

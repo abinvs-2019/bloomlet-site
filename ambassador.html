@@ -135,7 +135,7 @@
 
   <section class="section tight">
     <div class="wrap">
-      <div class="amb-cta"><img src="https://images.unsplash.com/photo-1655459765544-39065b741a9e?w=1400&q=70&auto=format&fit=crop" alt="" loading="lazy" decoding="async"><div><h2>Ready to grow with us?</h2><p>Two quick questions, then a short form.</p><a class="btn light lg" href="#qualify">Apply now</a></div></div>
+      <div class="amb-cta"><img src="https://images.unsplash.com/photo-1655459765544-39065b741a9e?w=1400&q=70&auto=format&fit=crop" alt="" loading="lazy" decoding="async"><div><h2>Ready to grow with us?</h2><p>Tell us what you’d bring, then a short form.</p><a class="btn light lg" href="#qualify">Apply now</a></div></div>
     </div>
   </section>
 
@@ -143,14 +143,14 @@
     <div class="wrap">
       <div class="qz" aria-live="polite">
         <div class="qz-head">
-          <span class="eyebrow">Before you apply</span>
-          <h2>Two quick questions</h2>
+          <span class="eyebrow">Be part of it</span>
+          <h2>Help us grow it.</h2>
+          <p class="intro">Bloomlet is young, and the people who join now shape it. No right answers here. We read yours.</p>
           <div class="qz-bar" aria-hidden="true"><span></span></div>
         </div>
         <div class="qz-body">
-          <div class="qz-step" data-step="0"><p class="qz-count">Question 1 of 2</p><h3 class="qz-q">Are you 18 or older?</h3><div class="qz-opts"><button type="button" class="qz-opt" data-out="">Yes</button><button type="button" class="qz-opt" data-out="young">No</button></div></div><div class="qz-step" data-step="1" hidden><p class="qz-count">Question 2 of 2</p><h3 class="qz-q">Will you follow our <a href="/community-guidelines" target="_blank" rel="noopener">Community Guidelines</a>, and never pay people to join?</h3><div class="qz-opts"><button type="button" class="qz-opt" data-out="">Yes</button><button type="button" class="qz-opt" data-out="rules">No</button></div></div>
-          <div class="qz-ok" hidden tabindex="-1"><span class="qz-bud open"><svg viewBox="42 22 76 112" aria-hidden="true"><path d="M80 24 C60 46 44 72 44 96 C44 118 59 132 80 132 C92 110 94 66 80 24 Z" fill="#E58AA6"/><path d="M80 24 C100 46 116 72 116 96 C116 118 101 132 80 132 C68 110 66 66 80 24 Z" fill="var(--rose)"/></svg></span><h3>Great, you can apply.</h3><p>The form takes two minutes, and we read every one.</p><a class="btn lg" href="/ambassador-apply">Apply now<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-          <div class="qz-no" hidden tabindex="-1"><h3>Not this time.</h3><p class="qz-why"></p><button type="button" class="btn ghost qz-again">Start again</button></div>
+          <div class="qz-step" data-step="0" data-key="brings"><p class="qz-count">1 of 2</p><h3 class="qz-q">What would you love to bring to Bloomlet?</h3><div class="qz-opts"><button type="button" class="qz-opt" data-a="stories">Reels and stories people feel</button><button type="button" class="qz-opt" data-a="meetups">Meetups and moments on campus</button><button type="button" class="qz-opt" data-a="ideas">Ideas to make it better</button><button type="button" class="qz-opt" data-a="people">My people, to start with</button></div></div><div class="qz-step" data-step="1" data-key="feel" hidden><p class="qz-count">2 of 2</p><h3 class="qz-q">What should dating feel like for our generation?</h3><div class="qz-opts"><button type="button" class="qz-opt" data-a="kinder">Kinder</button><button type="button" class="qz-opt" data-a="slower">Slower, and more real</button><button type="button" class="qz-opt" data-a="safer">Safer</button><button type="button" class="qz-opt" data-a="fun">More fun</button></div></div>
+          <div class="qz-ok" hidden tabindex="-1"><span class="qz-bud open"><svg viewBox="42 22 76 112" aria-hidden="true"><path d="M80 24 C60 46 44 72 44 96 C44 118 59 132 80 132 C92 110 94 66 80 24 Z" fill="#E58AA6"/><path d="M80 24 C100 46 116 72 116 96 C116 118 101 132 80 132 C68 110 66 66 80 24 Z" fill="var(--rose)"/></svg></span><h3 class="qz-t"></h3><p class="qz-p"></p><a class="btn lg" href="/ambassador-apply">Count me in<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div> 
         </div>
       </div>
     </div>
@@ -215,24 +215,22 @@
 </script>
 <script src="/assets/start.js" defer></script>
 <script>
-  // Two yes/no questions, one at a time; Apply appears only after them.
+  // Two questions with no wrong answers; the ending answers back, and the form sends them along.
   (function () {
     var root = document.querySelector('.qz'); if (!root) return;
-    var steps = root.querySelectorAll('.qz-step'), bar = root.querySelector('.qz-bar span');
-    var ok = root.querySelector('.qz-ok'), no = root.querySelector('.qz-no');
-    var why = { young: 'Ambassadors need to be 18 or older. We’d love to hear from you when you are.',
-                rules: 'Ambassadors follow our Community Guidelines like everyone on Bloomlet. If you change your mind, start again.' };
-    var at = 0;
+    var steps = root.querySelectorAll('.qz-step'), bar = root.querySelector('.qz-bar span'), ok = root.querySelector('.qz-ok');
+    var title = { kinder: 'Let’s make dating kinder, together.', slower: 'Let’s make dating slower and more real, together.', safer: 'Let’s make dating safer, together.', fun: 'Let’s make dating more fun, together.' };
+    var text = { stories: 'You tell the stories. We’ll bring the flowers.', meetups: 'You bring people together. We’ll help you host.', ideas: 'We’re still growing, so your ideas can shape it.', people: 'Every garden starts with a few people. Yours are welcome.' };
+    var at = 0, picked = {}, said = {};
     function show(i) { steps.forEach(function (s, n) { s.hidden = n !== i; }); bar.style.width = (i / steps.length * 100) + '%'; }
-    function end(el) { steps.forEach(function (s) { s.hidden = true; }); el.hidden = false; el.focus(); }
     root.addEventListener('click', function (e) {
-      var b = e.target.closest('.qz-opt');
-      if (b) {
-        if (b.dataset.out) { no.querySelector('.qz-why').textContent = why[b.dataset.out]; bar.style.width = '0'; return end(no); }
-        if (++at < steps.length) return show(at);
-        bar.style.width = '100%'; try { sessionStorage.setItem('ambQualified', '1'); } catch (_) {} end(ok);
-      }
-      if (e.target.closest('.qz-again')) { at = 0; no.hidden = true; show(0); }
+      var b = e.target.closest('.qz-opt'); if (!b) return;
+      var key = b.closest('.qz-step').dataset.key; picked[key] = b.dataset.a; said[key] = b.textContent;
+      if (++at < steps.length) return show(at);
+      steps.forEach(function (s) { s.hidden = true; }); bar.style.width = '100%';
+      try { sessionStorage.setItem('ambQualified', '1'); sessionStorage.setItem('ambSaid', 'Brings: ' + said.brings + '. Dating should feel: ' + said.feel + '.'); } catch (_) {}
+      root.querySelector('.qz-t').textContent = title[picked.feel]; root.querySelector('.qz-p').textContent = text[picked.brings];
+      ok.hidden = false; ok.focus();
     });
     show(0);
   })();

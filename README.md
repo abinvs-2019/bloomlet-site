@@ -19,6 +19,7 @@ bloomlet.superbits.in and serves each `.html` file without its extension.
 | `/safety-tips` | `safety-tips.html`: safety tips |
 | `/safety-standards` | `safety-standards.html`: Child Safety (CSAE) Standards |
 | `/contact` | `contact.html`: help, safety reports and Grievance Officer |
+| `/photo-credits` | `photo-credits.html`: credits for the card background photos (Wikimedia Commons; required by their licences) |
 | (any missing page) | `404.html` |
 
 Keep these URLs: the app stores and the app itself link to them. The Terms keep their old

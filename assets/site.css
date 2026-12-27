@@ -479,6 +479,32 @@ p { margin: 0; }
 .cc-idea p { margin-top: 6px; color: var(--muted); font-size: 16px; }
 .cc-num { font-family: var(--serif); font-weight: 600; font-size: 44px; line-height: 1; color: var(--rose); }
 .cc-cta { margin-top: 26px; }
+.cc-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cc-must { margin-top: 14px; background: var(--tint); border-radius: 32px; padding: 34px 36px; }
+.cc-must h3 { font-size: 28px; }
+.cc-must .ticks { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 22px 0 28px; gap: 14px 32px; }
+.cc-must .ticks li::before { background-color: var(--surface); }
+.cc-must b { overflow-wrap: anywhere; }
+.cc-dates.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cc-small { font-size: 13px; color: var(--muted); }
+.cc-small a, .cc-done a:not(.btn) { color: var(--rose); }
+.cc-done { padding: 34px 32px; }
+.cc-done:focus { outline: none; }
+.cc-done h2 { font-size: clamp(30px, 4vw, 42px); }
+.cc-done .btn { color: #fff; }
+.cc-done > p { margin-top: 10px; color: var(--muted); }
+.cc-next { list-style: none; counter-reset: n; margin: 26px 0 0; padding: 0; display: grid; gap: 22px; }
+.cc-next > li { counter-increment: n; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; }
+.cc-next > li::before { content: counter(n); font-family: var(--serif); font-weight: 600; font-size: 34px; line-height: 1; color: var(--rose); }
+.cc-next b { display: block; font-size: 18px; }
+.cc-next p { color: var(--muted); font-size: 16px; }
+.cc-next p b { display: inline; font-size: inherit; color: var(--ink); }
+.cc-tags { margin-top: 10px; background: var(--tint); border-radius: 18px; padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.cc-tags code { font-family: var(--sans); font-weight: 700; color: var(--berry); }
+.cc-tags button { border: 0; font: inherit; font-size: 15px; font-weight: 700; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--rose); color: #fff; cursor: pointer; }
+.cc-done .cta { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 1000px) { .cc-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .cc-steps, .cc-must .ticks { grid-template-columns: 1fr; } .cc-must { padding: 28px 24px; } .cc-done { padding: 28px 22px; } }
 .cc-dates { list-style: none; margin: 44px 0 0; padding: 26px 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .cc-dates b { display: block; font-family: var(--serif); font-weight: 600; font-size: 30px; }
 .cc-dates span { color: var(--muted); }

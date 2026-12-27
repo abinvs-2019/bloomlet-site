@@ -555,3 +555,12 @@ a.aw:focus-visible, a.cc-first:focus-visible { outline: 3px solid var(--ink); ou
 #enter .step { background: var(--surface); }
 .cc-must .ticks a { color: var(--rose); font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { a.aw, a.cc-first, .go .arrow { transition: none; } .cc-grid a.aw:hover, a.cc-first:hover, .step:hover .go .arrow { transform: none; } }
+/* A plain text button */
+.tlink { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--rose); font-weight: 700; font-size: 17px; text-decoration: none; }
+.tlink .arrow { width: 18px; height: 18px; transition: transform .15s ease; }
+.tlink:hover { text-decoration: underline; text-underline-offset: 4px; }
+.tlink:hover .arrow { transform: translateX(3px); }
+.get .tlink { color: #fff; }
+.cc-make .cta { gap: 4px 28px; margin-top: 14px; }
+.cta.cc-after { margin-top: 16px; }
+@media (prefers-reduced-motion: reduce) { .tlink .arrow { transition: none; } .tlink:hover .arrow { transform: none; } }

@@ -535,3 +535,23 @@ p { margin: 0; }
   .cc-first strong { height: var(--stub); margin-top: 24px; justify-self: stretch; border-left: 0; border-top: 3px dashed rgba(255, 255, 255, .5); font-size: 64px; } }
 @media (max-width: 1000px) { .cc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cc-ideas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .aw { --st: 56px; padding: 18px 12px 0; } .aw-n { font-size: 20px; } .aw p { font-size: 14px; } .aw-p { font-size: 27px; } .ros { width: 80px; } .cc-ideas { gap: 26px 14px; } .cc-idea h3 { font-size: 20px; } .cc-idea p { font-size: 15px; } .cc-dates { grid-template-columns: 1fr; } .cc-fan .ros { width: 88px; } .cc-fan .aw-n { font-size: 22px; } .cc-fan .f3 { --st: 68px; } .cc-fan .f3 .aw-p { font-size: 36px; } .cc-cta .btn { width: 100%; justify-content: center; } }
+
+/* Easier next taps: links at the foot of a step (the whole step is the link), clickable prize tickets */
+.step:has(.go) { position: relative; }
+.go { margin-top: auto; padding-top: 12px; display: inline-flex; align-items: center; gap: 6px; color: var(--rose); font-weight: 700; font-size: 16px; text-decoration: none; }
+.go::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.go .arrow { width: 18px; height: 18px; transition: transform .15s ease; }
+.step:hover .go { text-decoration: underline; text-underline-offset: 4px; }
+.step:hover .go .arrow { transform: translateX(3px); }
+.go:focus-visible { outline: none; }
+.go:focus-visible::after { outline: 3px solid var(--rose); outline-offset: 2px; }
+a.aw, a.cc-first, a.cc-fan { text-decoration: none; color: #fff; transition: transform .18s ease; }
+a.fan, a.cc-fan { display: block; }
+.cc-grid a.aw:hover, a.cc-first:hover { transform: translateY(-5px); }
+a.aw:focus-visible, a.cc-first:focus-visible { outline: 3px solid var(--ink); outline-offset: -6px; }
+.cta.cc-after { margin-top: 28px; }
+.cc-make .cta { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; }
+.cc-make .cta .btn { margin-top: 0; }
+#enter .step { background: var(--surface); }
+.cc-must .ticks a { color: var(--rose); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { a.aw, a.cc-first, .go .arrow { transition: none; } .cc-grid a.aw:hover, a.cc-first:hover, .step:hover .go .arrow { transform: none; } }

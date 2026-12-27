@@ -520,7 +520,7 @@ p { margin: 0; }
 .cc-dates { list-style: none; margin: 44px 0 0; padding: 26px 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .cc-dates b { display: block; font-family: var(--serif); font-weight: 600; font-size: 30px; }
 .cc-dates span { color: var(--muted); }
-.cc-rules .font-card { background: var(--surface); }
+.cc-rules .font-card { background: var(--paper); }
 .cc-rules .ticks { margin-top: 6px; }
 .cc-rules a, .cc-hero + * .fine-note a { color: var(--rose); }
 .tbc { display: inline-block; border: 1.5px dashed currentColor; border-radius: 999px; padding: 0 9px; font-size: 12px; font-weight: 700; line-height: 20px; white-space: nowrap; }

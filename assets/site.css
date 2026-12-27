@@ -456,6 +456,7 @@ p { margin: 0; }
 .aw-n { margin-top: 10px; font-family: var(--serif); font-weight: 600; font-size: 23px; line-height: 1.12; text-wrap: balance; }
 .aw p { margin: 8px 0 18px; font-size: 14.5px; line-height: 1.4; opacity: .92; text-wrap: balance; }
 .aw-p { margin-top: auto; align-self: stretch; height: var(--st); display: grid; place-items: center; border-top: 2px dashed rgba(255, 255, 255, .5); font-family: var(--serif); font-weight: 600; font-size: 30px; font-variant-numeric: lining-nums; }
+.cc-name { font-family: var(--serif); font-weight: 600; font-size: 26px; color: var(--rose); margin-bottom: 10px; }
 .cc-grid { margin-top: 14px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
 .cc-first { --stub: min(40vw, 450px); margin-top: 40px; background: var(--c); color: #fff; border-radius: 32px; display: grid; grid-template-columns: auto minmax(0, 1fr) var(--stub); align-items: center; column-gap: 26px; padding-left: 36px;
   -webkit-mask: radial-gradient(circle at calc(100% - var(--stub)) 0, #0000 13px, #000 13.5px), radial-gradient(circle at calc(100% - var(--stub)) 100%, #0000 13px, #000 13.5px); -webkit-mask-composite: source-in;

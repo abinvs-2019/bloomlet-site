@@ -41,7 +41,7 @@
         <a class="back" href="/blooming-creators">← Blooming Creators</a>
         <span class="eyebrow">₹75,000 in prizes</span>
         <h1 id="title">Apply for Blooming Creators.</h1>
-        <p class="lede" id="sub">One minute. Then we’ll show you exactly what to do next.</p>
+        <p class="lede" id="sub">It takes one minute.</p>
       </div>
       <form class="card amb-form" id="ccForm" novalidate>
         <div class="field" id="f-name"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" maxlength="60" required><p class="ferr" id="e-name" role="alert"></p></div>
@@ -56,7 +56,7 @@
         <p class="cc-small">We never ask for bank or UPI details here. See our <a href="/privacy-policy#blooming-creators">Privacy Policy</a>.</p>
       </form>
       <div class="card cc-done" id="ccDone" hidden tabindex="-1">
-        <h2>Now make your reel.</h2>
+        <h2>What to do next</h2>
         <p>Keep this page open, or take a screenshot of it.</p>
         <ol class="cc-next">
           <li><div><b>Have a Bloomlet account</b><p>You need one to win. New here? <a href="https://heybloomlet.in/" data-start target="_blank" rel="noopener">Get started</a>, it’s free.</p></div></li>
@@ -67,7 +67,6 @@
           <li><div><b>Send us your reach on 14 February</b><p>Before midnight, message @heybloomlet your reel’s link and a screenshot of its insights showing <b>Accounts reached</b>.</p></div></li>
         </ol>
         <div class="cta"><a class="btn lg" href="https://www.instagram.com/heybloomlet/" target="_blank" rel="noopener">Open @heybloomlet<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-        <p class="cc-small" style="margin-top:18px">Winners are announced on @heybloomlet on 20 February 2027.</p>
       </div>
     </div>
   </section>
@@ -137,7 +136,7 @@
   function setErr(f, msg) { $('e-' + f).textContent = msg || ''; $('f-' + f).classList.toggle('bad', !!msg); }
   var phone = $('phone');
   phone.addEventListener('input', function () { phone.value = phone.value.replace(/\D/g, '').slice(0, 10); });
-  function done() { form.hidden = true; $('title').textContent = 'You’ve applied.'; $('sub').textContent = 'Here’s what to do next.'; $('ccDone').hidden = false; $('ccDone').focus(); window.scrollTo(0, 0); }
+  function done() { form.hidden = true; $('title').textContent = 'You’ve applied.'; $('sub').textContent = 'Winners are announced on 20 February 2027.'; $('ccDone').hidden = false; $('ccDone').focus(); window.scrollTo(0, 0); }
   $('copy').addEventListener('click', function () {
     var b = this, text = $('tags').textContent;
     function select() { var r = document.createRange(); r.selectNodeContents($('tags')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected'; }

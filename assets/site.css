@@ -472,6 +472,7 @@ p { margin: 0; }
 .cc-make li::before { content: counter(m); position: absolute; left: 0; font-family: var(--serif); font-weight: 600; font-size: 46px; line-height: 1; color: var(--rose); }
 .cc-make li h3 { font-size: 28px; }
 .cc-make li p { margin-top: 6px; color: var(--muted); font-size: 17px; }
+.step p a { color: var(--rose); }
 .cc-spark { margin-top: 64px; font-size: 30px; }
 .cc-spark + .cc-ideas { margin-top: 24px; }
 .cc-fan { position: relative; width: min(100%, 450px); aspect-ratio: 1 / 1.02; margin-inline: auto; filter: drop-shadow(0 22px 26px rgba(70, 20, 35, .3)); }

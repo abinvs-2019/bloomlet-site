@@ -529,39 +529,34 @@ a.aw:focus-visible, a.cc-first:focus-visible { outline: 3px solid var(--ink); ou
 .get .tlink { color: #fff; }
 .cta.cc-after { margin-top: 16px; }
 
-/* How to enter: one panel, four steps */
-.cc-how { list-style: none; counter-reset: h; margin: 32px 0 0; padding: 36px 0; background: var(--surface); border-radius: 32px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.cc-how li { counter-increment: h; padding: 0 28px; border-left: 1px solid var(--line); }
+/* How to enter: one entry ticket. Four steps on top, the facts on the stub. */
+.cc-entry { margin-top: 32px; }
+.cc-how, .cc-stub { --n: 13px; }
+.cc-how { list-style: none; counter-reset: h; margin: 0; padding: 40px 12px 44px; background: var(--surface); border-radius: 32px 32px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  -webkit-mask: radial-gradient(circle at 0 100%, #0000 var(--n), #000 calc(var(--n) + .5px)), radial-gradient(circle at 100% 100%, #0000 var(--n), #000 calc(var(--n) + .5px)); -webkit-mask-composite: source-in;
+  mask: radial-gradient(circle at 0 100%, #0000 var(--n), #000 calc(var(--n) + .5px)), radial-gradient(circle at 100% 100%, #0000 var(--n), #000 calc(var(--n) + .5px)); mask-composite: intersect; }
+.cc-how li { counter-increment: h; padding: 0 24px; border-left: 1px solid var(--line); }
 .cc-how li:first-child { border-left: 0; }
-.cc-how li::before { content: counter(h); display: block; font-family: var(--serif); font-weight: 600; font-size: 22px; color: var(--muted); }
-.cc-how h3 { margin-top: 6px; font-size: 25px; }
-.cc-how p { margin-top: 8px; color: var(--muted); font-size: 16px; }
+.cc-how li::before { content: counter(h); display: block; font-family: var(--serif); font-weight: 600; font-size: 40px; line-height: 1; color: var(--rose); }
+.cc-how h3 { margin-top: 12px; font-size: 24px; }
+.cc-how p { margin-top: 8px; color: var(--muted); font-size: 16px; line-height: 1.55; overflow-wrap: anywhere; }
 .cc-how p b { color: var(--ink); }
 .cc-how a { color: var(--rose); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.cc-stub { position: relative; background: var(--rose); color: #fff; border-radius: 0 0 32px 32px; padding: 34px 36px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 32px; align-items: center;
+  -webkit-mask: radial-gradient(circle at 0 0, #0000 var(--n), #000 calc(var(--n) + .5px)), radial-gradient(circle at 100% 0, #0000 var(--n), #000 calc(var(--n) + .5px)); -webkit-mask-composite: source-in;
+  mask: radial-gradient(circle at 0 0, #0000 var(--n), #000 calc(var(--n) + .5px)), radial-gradient(circle at 100% 0, #0000 var(--n), #000 calc(var(--n) + .5px)); mask-composite: intersect; }
+.cc-stub::before { content: ""; position: absolute; left: 24px; right: 24px; top: 0; border-top: 3px dashed rgba(255, 255, 255, .55); }
+.cc-stub b { font-family: var(--serif); font-weight: 600; font-size: 30px; line-height: 1.1; }
+.cc-stub p { margin-top: 6px; font-size: 15.5px; line-height: 1.45; opacity: .94; }
+.cc-stub a:not(.btn) { color: inherit; text-underline-offset: 3px; }
 @media (max-width: 1000px) {
-  .cc-how { grid-template-columns: 1fr; padding: 6px 24px; border-radius: 24px; }
-  .cc-how li { padding: 22px 0 24px 42px; border-left: 0; border-top: 1px solid var(--line); position: relative; }
+  .cc-how { grid-template-columns: 1fr; padding: 8px 24px 14px; border-radius: 26px 26px 0 0; }
+  .cc-how li { padding: 22px 0 24px 48px; border-left: 0; border-top: 1px solid var(--line); position: relative; }
   .cc-how li:first-child { border-top: 0; }
-  .cc-how li::before { position: absolute; left: 0; top: 26px; }
+  .cc-how li::before { position: absolute; left: 0; top: 20px; font-size: 34px; }
   .cc-how h3 { margin-top: 0; }
-}
-
-/* What you need to win */
-.cc-need { margin-top: 64px; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-rows: auto 1fr; gap: 14px 72px; }
-.cc-need h3 { font-size: 32px; }
-.cc-need dl { margin: 0; grid-column: 2; grid-row: 1 / span 2; }
-.cc-need dl > div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 20px; padding: 15px 0; border-top: 1px solid var(--line); }
-.cc-need dl > div:first-child { border-top: 0; padding-top: 6px; }
-.cc-need dt { color: var(--muted); }
-.cc-need dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
-.cc-need dd a { color: var(--rose); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
-.cc-ask p { color: var(--muted); max-width: 30ch; }
-.cc-ask .btn { margin-top: 16px; }
-@media (max-width: 860px) {
-  .cc-need { margin-top: 48px; grid-template-columns: 1fr; grid-template-rows: none; gap: 14px; }
-  .cc-need dl { grid-column: 1; grid-row: auto; }
-  .cc-need dl > div { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; }
-  .cc-ask { margin-top: 18px; }
+  .cc-stub { grid-template-columns: 1fr; gap: 20px; padding: 32px 24px 28px; border-radius: 0 0 26px 26px; }
+  .cc-stub .btn { justify-self: stretch; margin-top: 4px; }
 }
 
 /* What to make: picture steps */

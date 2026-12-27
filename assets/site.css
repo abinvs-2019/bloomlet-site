@@ -469,8 +469,6 @@ p { margin: 0; }
 .cc-first p { margin-top: 8px; opacity: .92; }
 .cc-first strong { align-self: stretch; display: grid; place-items: center; border-left: 3px dashed rgba(255, 255, 255, .5); font-family: var(--serif); font-weight: 600; font-size: clamp(56px, 8.4vw, 104px); line-height: 1; letter-spacing: -.02em; font-variant-numeric: lining-nums; }
 .step p a { color: var(--rose); }
-.cc-spark { margin-top: 64px; font-size: 30px; }
-.cc-spark + .cc-ideas { margin-top: 24px; }
 .cc-fan { position: relative; width: min(100%, 450px); aspect-ratio: 1 / 1.02; margin-inline: auto; filter: drop-shadow(0 22px 26px rgba(70, 20, 35, .3)); }
 .cc-fan .aw { position: absolute; width: 56%; height: 88%; left: 22%; top: 5%; }
 .cc-fan .f1 { transform: translateX(-38%) rotate(-10deg) scale(.86); }
@@ -479,12 +477,6 @@ p { margin: 0; }
 .cc-fan .ros { width: 118px; }
 .cc-fan .aw-n { font-size: 27px; }
 .cc-fan .f3 .aw-p { font-size: 46px; }
-.cc-ideas { margin-top: 36px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
-.cc-idea .crop { border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 5; margin-bottom: 16px; }
-.cc-idea:first-child img { object-position: bottom; }
-.cc-idea img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
-.cc-idea h3 { font-size: 24px; }
-.cc-idea p { margin-top: 6px; color: var(--muted); font-size: 16px; }
 .cc-cta { margin-top: 26px; }
 .cc-small { font-size: 13px; color: var(--muted); }
 .cc-small a { color: var(--rose); }
@@ -501,8 +493,8 @@ p { margin: 0; }
     mask: radial-gradient(circle at 0 calc(100% - var(--stub)), #0000 12px, #000 12.5px), radial-gradient(circle at 100% calc(100% - var(--stub)), #0000 12px, #000 12.5px); mask-composite: intersect; }
   .cc-first .ros { width: 120px; margin: 0 0 12px; }
   .cc-first strong { height: var(--stub); margin-top: 24px; justify-self: stretch; border-left: 0; border-top: 3px dashed rgba(255, 255, 255, .5); font-size: 64px; } }
-@media (max-width: 1000px) { .cc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cc-ideas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .aw { --st: 56px; padding: 18px 12px 0; } .aw-n { font-size: 20px; } .aw p { font-size: 14px; } .aw-p { font-size: 27px; } .ros { width: 80px; } .cc-ideas { gap: 26px 14px; } .cc-idea h3 { font-size: 20px; } .cc-idea p { font-size: 15px; } .cc-fan .ros { width: 88px; } .cc-fan .aw-n { font-size: 22px; } .cc-fan .f3 { --st: 68px; } .cc-fan .f3 .aw-p { font-size: 36px; } .cc-cta .btn { width: 100%; justify-content: center; } }
+@media (max-width: 1000px) { .cc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .aw { --st: 56px; padding: 18px 12px 0; } .aw-n { font-size: 20px; } .aw p { font-size: 14px; } .aw-p { font-size: 27px; } .ros { width: 80px; } .cc-fan .ros { width: 88px; } .cc-fan .aw-n { font-size: 22px; } .cc-fan .f3 { --st: 68px; } .cc-fan .f3 .aw-p { font-size: 36px; } .cc-cta .btn { width: 100%; justify-content: center; } }
 
 /* Clickable prize tickets */
 a.aw, a.cc-first, a.cc-fan { text-decoration: none; color: #fff; transition: transform .18s ease; }
@@ -593,3 +585,15 @@ a.aw:focus-visible, a.cc-first:focus-visible { outline: 3px solid var(--ink); ou
   .gd-row, .gd.two .gd-row { grid-template-columns: 1fr; gap: 48px; }
   .gd-top { padding: 40px 0 48px; }
 }
+
+/* Reel ideas */
+.cc-concepts { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px 24px; }
+.cc-concepts svg { display: block; width: 100%; height: auto; }
+.cc-concepts h3 { margin-top: 18px; font-size: 24px; line-height: 1.15; }
+.cc-concepts p { margin-top: 8px; color: var(--muted); font-size: 16px; line-height: 1.5; }
+.cc-concepts .say { margin-top: 10px; font-size: 15px; }
+.cc-concepts .say + .say { margin-top: 2px; }
+.cc-concepts .say b { color: var(--ink); }
+.band .faq details { background: var(--paper); }
+@media (max-width: 1000px) { .cc-concepts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .cc-concepts { grid-template-columns: 1fr; gap: 40px; } .cc-concepts h3 { font-size: 26px; } .cc-concepts p { font-size: 17px; } .cc-concepts .say { font-size: 16px; } }

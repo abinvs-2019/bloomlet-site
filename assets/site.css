@@ -524,7 +524,6 @@ p { margin: 0; }
 .cc-rules .font-card { background: var(--paper); }
 .cc-rules .ticks { margin-top: 6px; }
 .cc-rules a, .cc-hero + * .fine-note a { color: var(--rose); }
-.tbc { display: inline-block; border: 1.5px dashed currentColor; border-radius: 999px; padding: 0 9px; font-size: 12px; font-weight: 700; line-height: 20px; white-space: nowrap; }
 @media (max-width: 860px) { .cc-make { grid-template-columns: 1fr; }
   .cc-first { --stub: 112px; grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 28px 22px 0;
     -webkit-mask: radial-gradient(circle at 0 calc(100% - var(--stub)), #0000 12px, #000 12.5px), radial-gradient(circle at 100% calc(100% - var(--stub)), #0000 12px, #000 12.5px); -webkit-mask-composite: source-in;

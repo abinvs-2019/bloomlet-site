@@ -447,3 +447,44 @@ p { margin: 0; }
 @media (max-width: 860px) { .steps.three { grid-template-columns: 1fr; } }
 @media (max-width: 900px) { .how.flip > .onecard { order: 2; } }
 @media (max-width: 600px) { .deck figure { width: 216px; } }
+
+/* Creator contest */
+.aw { --c: var(--rose); position: relative; background: color-mix(in srgb, var(--c) 9%, #fff); border-radius: 24px; padding: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.aw-i { width: 44px; height: 44px; border-radius: 14px; background: var(--c, var(--rose)); color: #fff; display: grid; place-items: center; transform: rotate(-5deg); margin-bottom: 6px; }
+.aw-i svg { width: 25px; height: 25px; }
+.aw-n { font-weight: 800; font-size: 19px; line-height: 1.2; }
+.aw p { font-size: 15px; line-height: 1.45; color: var(--muted); }
+.aw-p { margin-top: auto; background: #fff; color: var(--c); font-weight: 800; font-size: 17px; padding: 7px 14px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+.cc-grid { margin-top: 14px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.cc-first { margin-top: 40px; background: var(--rose); color: #fff; border-radius: 32px; padding: 36px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 40px; }
+.cc-first > div { flex: 1 1 320px; }
+.cc-first .aw-i { background: #fff; color: var(--rose); }
+.cc-first h3 { font-size: 32px; margin-top: 12px; }
+.cc-first p { margin-top: 8px; max-width: 48ch; opacity: .92; }
+.cc-first strong { font-family: var(--serif); font-weight: 600; font-size: clamp(60px, 10vw, 124px); line-height: 1; letter-spacing: -.02em; font-variant-numeric: lining-nums; }
+.cc-fan { position: relative; width: min(100%, 440px); aspect-ratio: 1 / .98; margin-inline: auto; }
+.cc-fan .aw { position: absolute; width: 56%; aspect-ratio: 3 / 4.1; left: 22%; top: 9%; padding: 22px; box-shadow: 0 26px 44px -18px rgba(70, 20, 35, .42); }
+.cc-fan .f1 { transform: translateX(-37%) rotate(-10deg) scale(.88); }
+.cc-fan .f2 { transform: translateX(37%) rotate(10deg) scale(.88); }
+.cc-fan .f3 { background: var(--rose); color: #fff; }
+.cc-fan .f3 .aw-i { background: #fff; color: var(--rose); }
+.cc-fan .f3 p { color: inherit; opacity: .9; }
+.cc-fan .aw-n { font-size: 24px; }
+.cc-fan .f3 .aw-p { font-size: 27px; }
+.cc-ideas { margin-top: 36px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.cc-idea .crop { border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 5; margin-bottom: 16px; }
+.cc-idea:first-child img { object-position: bottom; }
+.cc-idea img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.cc-idea h3 { font-size: 24px; }
+.cc-idea p { margin-top: 6px; color: var(--muted); font-size: 16px; }
+.cc-num { font-family: var(--serif); font-weight: 600; font-size: 44px; line-height: 1; color: var(--rose); }
+.cc-cta { margin-top: 26px; }
+.cc-dates { list-style: none; margin: 44px 0 0; padding: 26px 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.cc-dates b { display: block; font-family: var(--serif); font-weight: 600; font-size: 30px; }
+.cc-dates span { color: var(--muted); }
+.cc-rules .font-card { background: var(--surface); }
+.cc-rules .ticks { margin-top: 6px; }
+.cc-rules a, .cc-hero + * .fine-note a { color: var(--rose); }
+.tbc { display: inline-block; border: 1.5px dashed currentColor; border-radius: 999px; padding: 0 9px; font-size: 12px; font-weight: 700; line-height: 20px; white-space: nowrap; }
+@media (max-width: 1000px) { .cc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cc-ideas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .aw { padding: 16px; } .aw-n { font-size: 17px; } .cc-first { padding: 28px 24px; } .cc-ideas { gap: 26px 14px; } .cc-idea h3 { font-size: 20px; } .cc-idea p { font-size: 15px; } .cc-dates { grid-template-columns: 1fr; } .cc-fan .aw { padding: 16px; } .cc-fan .aw-n { font-size: 19px; } .cc-fan .f3 .aw-p { font-size: 21px; } .cc-cta .btn { width: 100%; justify-content: center; } }

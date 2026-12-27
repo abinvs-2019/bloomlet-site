@@ -54,6 +54,9 @@ p { margin: 0; }
 .btn.ghost:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
 @media (prefers-reduced-motion: reduce) { .btn, .btn .arrow { transition: none; } .btn:hover, .btn:hover .arrow { transform: none; } }
 @media (max-width: 760px) { .nav { display: none; } .top .btn.small { margin-left: auto; } }
+/* The header's Get started: plain black text, so it doesn't compete with the page's own button. */
+.top .btn.small { background: none; color: var(--ink); padding: 0; min-height: 44px; font-size: 15px; }
+.top .btn.small:hover { transform: none; text-decoration: underline; text-underline-offset: 4px; }
 
 /* Home: hero */
 .hero { padding: 56px 0 40px; }

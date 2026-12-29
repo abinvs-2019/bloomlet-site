@@ -586,3 +586,5 @@ a.aw:focus-visible, a.cc-first:focus-visible { outline: 3px solid var(--ink); ou
   .gd-top { padding: 40px 0 48px; }
 }
 .band .faq details { background: var(--paper); }
+/* The odd one out in two columns takes the whole row */
+@media (max-width: 1000px) { .cc-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; } }

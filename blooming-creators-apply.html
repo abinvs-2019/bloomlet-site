@@ -102,7 +102,7 @@
     </div>
     <div class="fine">
       <span>Photos: <a href="https://unsplash.com/">Unsplash</a>. © 2026 SuperBits Labs, India. Bloomlet is for people aged 18 and over.</span>
-      <a href="mailto:info.super.bits@gmail.com">info.super.bits@gmail.com</a>
+      <a href="mailto:info@superbits.in">info@superbits.in</a>
     </div>
   </div>
 </footer>
@@ -144,7 +144,7 @@
         if (fields.indexOf(res.j.field) >= 0) { setErr(res.j.field, res.j.error); $(res.j.field).focus(); }
         else formErr.textContent = res.j.error || 'Something went wrong. Please try again.';
       })
-      .catch(function () { formErr.innerHTML = 'Couldn’t send it. Check your connection and try again, or email <a href="mailto:info.super.bits@gmail.com">info.super.bits@gmail.com</a>.'; })
+      .catch(function () { formErr.innerHTML = 'Couldn’t send it. Check your connection and try again, or email <a href="mailto:info@superbits.in">info@superbits.in</a>.'; })
       .then(function () { if (sent) return; send.disabled = false; send.firstChild.textContent = 'Apply'; });
   });
 })();
